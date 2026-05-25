@@ -1,0 +1,12 @@
+id: suspicious_outbound_port
+description: Outbound connection to a known C2-associated port
+event_type: network
+severity: medium
+mitre_attack: T1571 (Non-Standard Port)
+match:
+  action: connect
+  remote_port:
+    - 4444   # Metasploit default
+    - 1337   # Common attacker port
+    - 8080   # Proxy / C2
+    - 31337  # Elite (legacy backdoor port)

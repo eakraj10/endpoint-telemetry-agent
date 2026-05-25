@@ -1,0 +1,12 @@
+id: curl_pipe_shell
+description: curl or wget piped to a shell — download-and-execute attack pattern
+event_type: process
+severity: high
+mitre_attack: T1105 (Ingress Tool Transfer) + T1059
+match:
+  name:
+    - bash
+    - sh
+    - zsh
+  cmdline:
+    regex: "(curl|wget).*\\|.*sh"

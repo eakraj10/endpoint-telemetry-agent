@@ -1,0 +1,11 @@
+id: cron_persistence
+description: Modification to system cron files — possible scheduled-task persistence
+event_type: file
+severity: medium
+mitre_attack: T1053.003 (Scheduled Task/Job — Cron)
+match:
+  action:
+    - created
+    - modified
+  path:
+    regex: "/(etc/cron|var/at|var/spool/cron)"

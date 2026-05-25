@@ -1,0 +1,9 @@
+id: launchagent_persistence
+description: New file written to LaunchAgents — possible macOS persistence
+event_type: file
+severity: medium
+mitre_attack: T1547.011 (Boot or Logon Autostart Execution — Plist Modification)
+match:
+  action: created
+  path:
+    regex: "Library/(LaunchAgents|LaunchDaemons)/.*\\.plist$"

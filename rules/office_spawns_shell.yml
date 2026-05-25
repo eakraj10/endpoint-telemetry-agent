@@ -1,0 +1,20 @@
+id: office_spawns_shell
+description: Microsoft Office application spawning a shell — classic macro malware
+event_type: process
+severity: high
+mitre_attack: T1059 (Command and Scripting Interpreter)
+match:
+  parent_name:
+    - Microsoft Word
+    - Microsoft Excel
+    - Microsoft PowerPoint
+    - Microsoft Outlook
+  name:
+    - bash
+    - sh
+    - zsh
+    - python
+    - python3
+    - osascript
+    - powershell
+    - cmd.exe
